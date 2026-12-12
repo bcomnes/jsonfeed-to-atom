@@ -1,16 +1,23 @@
-/**
- * Converts a parsed JSON feed to an atom feed document
- * @module jsonfeed-to-atom
- */
+import { jsonfeedToAtom as convert } from 'jsonfeed-to-rss'
+import { atomArguments } from './lib/atom-arguments.js'
 
-const builder = require('xmlbuilder')
-const jsonfeedToAtomObject = require('./jsonfeed-to-atom-object')
+/** @import { CompatibilityFeed, CompatibilityOptions } from './lib/atom-arguments.js' */
+/** @import { Attachment as FeedAttachment, Author as FeedAuthor, Item as FeedItem, JSONFeed as Feed } from 'jsonfeed-to-rss/types.js' */
+
+/** @typedef {Feed} JSONFeed */
+/** @typedef {CompatibilityFeed} AtomJSONFeed */
+/** @typedef {FeedAttachment} Attachment */
+/** @typedef {FeedAuthor} Author */
+/** @typedef {FeedItem} Item */
+/** @typedef {CompatibilityOptions} JsonFeedToAtomOptions */
 
 /**
- * Convert a parsed JSON feed object into an atom xml document
+ * @param {AtomJSONFeed} feed
+ * @param {JsonFeedToAtomOptions} [options]
+ * @returns {string}
  */
-module.exports = function jsonfeedToAtom (jsonfeed, opts) {
-  const feedObj = jsonfeedToAtomObject(jsonfeed, opts)
-  const feed = builder.create(feedObj, { encoding: 'utf-8' })
-  return feed.end({ pretty: true })
+export function jsonfeedToAtom (feed, options) {
+  return convert(...atomArguments(feed, options))
 }
+
+export { jsonfeedToAtom as default, jsonfeedToAtom as 'module.exports' }
