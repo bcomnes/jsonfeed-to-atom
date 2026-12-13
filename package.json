@@ -32,16 +32,12 @@
   ],
   "files": [
     "index.js",
-    "index.d.ts",
-    "index.d.ts.map",
+    "index.d.ts*",
     "jsonfeed-to-atom-object.js",
-    "jsonfeed-to-atom-object.d.ts",
-    "jsonfeed-to-atom-object.d.ts.map",
+    "jsonfeed-to-atom-object.d.ts*",
+    "lib/",
     "CHANGELOG.md",
-    "MIGRATION.md",
-    "lib/**/*.js",
-    "lib/**/*.d.ts",
-    "lib/**/*.d.ts.map"
+    "MIGRATION.md"
   ],
   "license": "MIT",
   "type": "module",
