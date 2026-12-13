@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import test from 'node:test'
-import jsonfeedToRSS, { jsonfeedToAtom as convert } from 'jsonfeed-to-rss'
-import jsonfeedToAtom, { jsonfeedToAtom as namedConverter } from './index.js'
-import jsonfeedToAtomObject from './jsonfeed-to-atom-object.js'
+import { jsonfeedToRSS, jsonfeedToAtom as convert } from 'jsonfeed-to-rss'
+import { jsonfeedToAtom } from './index.js'
+import { jsonfeedToAtomObject } from './jsonfeed-to-atom-object.js'
 
 /** @import { AtomJSONFeed } from './index.js' */
 
@@ -18,7 +18,6 @@ const feed = {
 const modernFeed = { ...feed, version: /** @type {const} */ ('https://jsonfeed.org/version/1.1') }
 
 test('delegates both feed versions to the shared Atom generator', () => {
-  assert.equal(namedConverter, jsonfeedToAtom)
   const expected = convert(modernFeed)
   assert.equal(jsonfeedToAtom(feed), expected)
   assert.equal(jsonfeedToAtom(modernFeed), expected)
@@ -35,6 +34,15 @@ test('passes the original feed to the existing feedURLFn callback', () => {
   })
   assert.match(xml, /<id>https:\/\/example\.com\/custom\.atom<\/id>/)
   assert.equal(feed.version, 'https://jsonfeed.org/version/1')
+})
+
+test('exposes the converter through named ESM exports only', async () => {
+  const root = await import('jsonfeed-to-atom')
+  const object = await import('jsonfeed-to-atom/jsonfeed-to-atom-object.js')
+  assert.equal(root.jsonfeedToAtom, jsonfeedToAtom)
+  assert.equal(object.jsonfeedToAtomObject, jsonfeedToAtomObject)
+  assert.equal(Object.hasOwn(root, 'default'), false)
+  assert.equal(Object.hasOwn(object, 'default'), false)
 })
 
 test('preserves callable CommonJS and object-converter entry points', () => {

@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Delegate Atom generation to `jsonfeed-to-rss` while keeping the callable ESM and CommonJS APIs and accepting legacy JSON Feed 1.0 inputs.
 - Map multiple authors and language to Atom and serialize HTML as escaped text in a single content element.
-- Publish TypeScript declarations and require Node.js `^22.13.0 || >=24`.
+- Publish TypeScript declarations and require Node.js `^22.22.2 || ^24.15.0 || ^26.0.0`.
 
 ## [v1.2.4](https://github.com/bcomnes/jsonfeed-to-atom/compare/v1.2.3...v1.2.4)
 

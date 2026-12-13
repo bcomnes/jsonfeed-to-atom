@@ -1,4 +1,4 @@
-import convert from 'jsonfeed-to-rss/jsonfeed-to-atom-object.js'
+import { jsonfeedToAtomObject as convert } from 'jsonfeed-to-rss/jsonfeed-to-atom-object.js'
 import { atomArguments } from './lib/atom-arguments.js'
 
 /** @import { AtomJSONFeed, JsonFeedToAtomOptions } from './index.js' */
@@ -11,4 +11,4 @@ function jsonfeedToAtomObject (feed, options) {
   return convert(...atomArguments(feed, options))
 }
 
-export { jsonfeedToAtomObject as default, jsonfeedToAtomObject as 'module.exports' }
+export { jsonfeedToAtomObject, jsonfeedToAtomObject as 'module.exports' }

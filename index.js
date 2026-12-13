@@ -20,4 +20,4 @@ export function jsonfeedToAtom (feed, options) {
   return convert(...atomArguments(feed, options))
 }
 
-export { jsonfeedToAtom as default, jsonfeedToAtom as 'module.exports' }
+export { jsonfeedToAtom as 'module.exports' }
