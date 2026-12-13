@@ -10,6 +10,8 @@ import { jsonfeedToRSS } from 'jsonfeed-to-rss'
 const atom = jsonfeedToRSS(feed, { format: 'atom' })
 ```
 
+![JSON Feed icon](./icon.png)
+
 ## Compatibility API
 
 Existing callers can keep using `jsonfeedToAtom(feed, options?)`:
