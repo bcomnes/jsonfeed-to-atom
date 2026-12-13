@@ -13,7 +13,6 @@
     "@types/node": "^26.6.12",
     "@voxpelli/tsconfig": "^17.0.0",
     "neostandard": "^0.14.2",
-    "npm-run-all2": "^9.1.0",
     "releasearoni": "^0.2.0",
     "typescript": "~7.0.2",
     "eslint": "^10.17.0"
@@ -65,17 +64,14 @@
   "scripts": {
     "prepublishOnly": "releasearoni",
     "postpublish": "npm run clean",
-    "test": "run-s test:*",
+    "test": "npm run test:lint && npm run test:tsc && npm run test:node-test",
     "test:lint": "eslint",
     "test:tsc": "tsc",
-    "test:node-test": "node --experimental-test-coverage --test-reporter=spec --test-reporter=lcov --test-reporter-destination=stdout --test-reporter-destination=lcov.info --test",
+    "test:node-test": "node --test",
     "version": "releasearoni version",
     "build": "npm run clean && npm run build:declaration",
     "build:declaration": "tsc -p declaration.tsconfig.json",
-    "clean": "run-p clean:*",
-    "clean:declarations-top": "rm -rf $(find . -maxdepth 1 -type f -name '*.d.ts*')",
-    "clean:coverage": "rm -f lcov.info",
-    "clean:declarations-lib": "rm -f lib/*.d.ts lib/*.d.ts.map"
+    "clean": "rm -f index.d.ts index.d.ts.map jsonfeed-to-atom-object.d.ts jsonfeed-to-atom-object.d.ts.map lib/atom-arguments.d.ts lib/atom-arguments.d.ts.map"
   },
   "funding": {
     "type": "individual",
