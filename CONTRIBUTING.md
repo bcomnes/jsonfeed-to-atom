@@ -9,9 +9,8 @@ To inspect the published types, run `npm run build`, then `npm run clean` to rem
 
 ## Release order
 
-Publish `jsonfeed-to-rss` v4 before publishing this wrapper.
-Until v4 is on npm, test the wrapper against a local tarball built from the `jsonfeed-to-rss` checkout.
-Do not commit the local dependency override.
+The wrapper depends on the published `jsonfeed-to-rss` v4 package.
+Publish any new upstream version the wrapper requires before releasing the wrapper.
 
 Use the `Version and Release` GitHub Actions workflow to publish a major release of the wrapper because the minimum Node.js version has changed.
 The workflow uses npm trusted publishing, which must be configured for this repository and workflow on npm.
