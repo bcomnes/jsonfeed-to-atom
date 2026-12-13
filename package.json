@@ -1,7 +1,7 @@
 {
   "name": "jsonfeed-to-atom",
   "description": "Compatibility wrapper for Atom output from jsonfeed-to-rss",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "author": "Bret Comnes",
   "bugs": {
     "url": "https://github.com/bcomnes/jsonfeed-to-atom/issues"

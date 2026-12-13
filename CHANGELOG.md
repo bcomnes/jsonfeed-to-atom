@@ -11,7 +11,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Map multiple authors and language to Atom and serialize HTML as escaped text in a single content element.
 - Publish TypeScript declarations and require Node.js `^22.22.2 || ^24.15.0 || ^26.0.0`.
 
-## [v1.2.4](https://github.com/bcomnes/jsonfeed-to-atom/compare/v1.2.3...v1.2.4)
+## [v1.2.5](https://github.com/bcomnes/jsonfeed-to-atom/compare/v1.2.4...v1.2.5)
+
+### Commits
+
+- No lockfile [`60c71f5`](https://github.com/bcomnes/jsonfeed-to-atom/commit/60c71f5772ed3d33a918980ad5fc4409d45c81a5)
+- Enable invalidCharReplacement instead of crashing [`7d4e56c`](https://github.com/bcomnes/jsonfeed-to-atom/commit/7d4e56c2ed2f43cbe89cdb85bd82a6de934fbed5)
+- Happy 2024 🎉 [`d6d8eff`](https://github.com/bcomnes/jsonfeed-to-atom/commit/d6d8eff82251b15be7e2b0d62b04c8d682fcb900)
+
+## [v1.2.4](https://github.com/bcomnes/jsonfeed-to-atom/compare/v1.2.3...v1.2.4) - 2023-05-03
 
 ### Commits
 
