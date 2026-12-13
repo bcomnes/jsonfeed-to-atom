@@ -1,25 +1,25 @@
 {
   "name": "jsonfeed-to-atom",
-  "description": "Convert a JSON feed to an atom feed",
+  "description": "Compatibility wrapper for Atom output from jsonfeed-to-rss",
   "version": "1.2.5",
   "author": "Bret Comnes",
   "bugs": {
     "url": "https://github.com/bcomnes/jsonfeed-to-atom/issues"
   },
   "dependencies": {
-    "striptags": "^3.1.1",
-    "xmlbuilder": "^15.1.1"
+    "jsonfeed-to-rss": "^4.0.0"
   },
   "devDependencies": {
-    "@tap-format/spec": "^0.2.0",
-    "auto-changelog": "^2.0.0",
-    "dependency-check": "^4.1.0",
-    "gh-release": "^7.0.2",
-    "npm-run-all": "^4.0.2",
-    "nyc": "^15.0.0",
-    "snazzy": "^9.0.0",
-    "standard": "^17.0.0",
-    "tape": "^5.0.1"
+    "@types/node": "^26.6.12",
+    "@voxpelli/tsconfig": "^17.0.0",
+    "neostandard": "^0.14.2",
+    "releasearoni": "^0.2.0",
+    "typescript": "~7.0.2",
+    "eslint": "^10.17.0"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || ^26.0.0",
+    "npm": ">=10"
   },
   "homepage": "https://github.com/bcomnes/jsonfeed-to-atom#readme",
   "keywords": [
@@ -29,21 +29,49 @@
     "rss",
     "xml"
   ],
+  "files": [
+    "index.js",
+    "index.d.ts*",
+    "jsonfeed-to-atom-object.js",
+    "jsonfeed-to-atom-object.d.ts*",
+    "lib/",
+    "CHANGELOG.md",
+    "MIGRATION.md"
+  ],
   "license": "MIT",
+  "type": "module",
+  "module": "index.js",
   "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./jsonfeed-to-atom-object.js": {
+      "types": "./jsonfeed-to-atom-object.d.ts",
+      "default": "./jsonfeed-to-atom-object.js"
+    },
+    "./jsonfeed-to-atom-object": {
+      "types": "./jsonfeed-to-atom-object.d.ts",
+      "default": "./jsonfeed-to-atom-object.js"
+    }
+  },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bcomnes/jsonfeed-to-atom.git"
+    "url": "https://github.com/bcomnes/jsonfeed-to-atom.git"
   },
   "scripts": {
-    "debug": "node --nolazy --inspect-brk=9229 node_modules/.bin/tape 'test.js'",
-    "test": "run-s test:*",
-    "test:lint": "standard --verbose | snazzy",
-    "test:tape": "nyc --reporter=lcov tape 'test.js' | tap-format-spec",
-    "test:deps": "dependency-check package.json --missing --unused --no-dev",
-    "update": "node generate-snapshot.js",
-    "version": "run-s update && auto-changelog -p --template keepachangelog auto-changelog --breaking-pattern 'BREAKING:' && git add CHANGELOG.md snapshot.xml snapshot.json",
-    "prepublishOnly": "git push --follow-tags && gh-release -y"
+    "prepublishOnly": "releasearoni",
+    "postpublish": "npm run clean",
+    "test": "npm run test:lint && npm run test:tsc && npm run test:node-test",
+    "test:lint": "eslint",
+    "test:tsc": "tsc",
+    "test:node-test": "node --test",
+    "version": "releasearoni version",
+    "build": "npm run clean && npm run build:declaration",
+    "build:declaration": "tsc -p declaration.tsconfig.json",
+    "clean": "rm -f index.d.ts index.d.ts.map jsonfeed-to-atom-object.d.ts jsonfeed-to-atom-object.d.ts.map lib/atom-arguments.d.ts lib/atom-arguments.d.ts.map"
   },
   "funding": {
     "type": "individual",
